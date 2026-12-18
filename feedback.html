@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+   <meta charset="UTF-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <title>WordTeX — Feedback</title>
+</head>
+
+<body>
+   <div class="feedback-shell">
+      <header class="feedback-header">
+         <div class="feedback-brand">
+            <img src="./assets/icon-64.png" alt="WordTeX logo" class="feedback-logo" width="28" height="28" />
+            <h1>WordTeX Feedback</h1>
+         </div>
+         <p class="subtitle">Report a bug, share broken LaTeX, or suggest a feature.</p>
+      </header>
+
+      <div id="fb-banner" class="banner hidden" role="status" aria-live="polite"></div>
+
+      <form id="feedback-form" class="feedback-form">
+         <!-- Hidden honeypot field for spam bots -->
+         <input type="text" id="fb-website" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+
+         <label class="field">
+            <span>Category</span>
+            <select id="fb-category" class="fb-input" required>
+               <option value="bug">Bug Report</option>
+               <option value="latex">LaTeX / Equation Issue</option>
+               <option value="feature">Feature Request</option>
+               <option value="general">General Feedback</option>
+            </select>
+         </label>
+
+         <label class="field">
+            <span>Summary *</span>
+            <input
+               type="text"
+               id="fb-title"
+               class="fb-input"
+               required
+               placeholder="Short title for your feedback…"
+            />
+         </label>
+
+         <label class="field">
+            <span>Details *</span>
+            <textarea
+               id="fb-details"
+               class="fb-input"
+               rows="5"
+               required
+               placeholder="Describe what happened, what you expected, or what you'd like added…"
+            ></textarea>
+         </label>
+
+         <label class="field">
+            <span>Sample LaTeX (optional)</span>
+            <textarea
+               id="fb-latex"
+               class="latex-input"
+               rows="3"
+               placeholder="Paste any LaTeX snippet that failed or rendered unexpectedly…"
+            ></textarea>
+         </label>
+
+         <label class="field">
+            <span>Email (optional, if you'd like a follow-up)</span>
+            <input
+               type="email"
+               id="fb-email"
+               class="fb-input"
+               placeholder="you@example.com"
+            />
+         </label>
+
+         <div class="fb-actions">
+            <button type="submit" id="fb-submit-btn" class="btn btn-primary">
+               Send Feedback
+            </button>
+            <button type="button" id="fb-copy-btn" class="btn btn-secondary">
+               Copy Report
+            </button>
+         </div>
+      </form>
+
+      <footer class="feedback-footer">
+         <div>Built by <strong>Nicholas Benson (Nick Frost)</strong></div>
+         <div class="feedback-links">
+            <a href="mailto:nb.nicholasbenson@gmail.com?subject=WordTeX%20Feedback" class="link-btn small-link">nb.nicholasbenson@gmail.com</a>
+            <span class="sep" aria-hidden="true">·</span>
+            <a href="https://github.com/nickfrostech" target="_blank" rel="noopener noreferrer" class="link-btn small-link">GitHub (@nickfrostech)</a>
+            <span class="sep" aria-hidden="true">·</span>
+            <a href="https://github.com/nickfrostech/wordtex" target="_blank" rel="noopener noreferrer" class="link-btn small-link">WordTeX Repo</a>
+         </div>
+      </footer>
+   </div>
+   <script type="module" src="/src/feedback.ts"></script>
+</body>
+
+</html>

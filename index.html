@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+   <meta charset="UTF-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <title>WordTeX</title>
+   <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+</head>
+
+<body>
+   <div id="app" class="app">
+      <div class="sticky-top">
+         <header class="header">
+            <div class="header-row">
+               <h1>WordTeX</h1>
+               <span id="host-badge" class="badge badge-muted">Connecting…</span>
+            </div>
+            <p class="subtitle">Convert LaTeX into native editable Word equations, auto-number by chapter, and build a clickable Table of Equations.</p>
+         </header>
+
+         <nav class="tab-bar" role="tablist" aria-label="WordTeX modes">
+            <button type="button" id="tab-paste" class="tab-btn active" data-tab="paste" role="tab" aria-selected="true" aria-controls="paste-panel" title="Paste text with LaTeX and insert directly at cursor">
+               Paste
+            </button>
+            <button type="button" id="tab-selection" class="tab-btn" data-tab="selection" role="tab" aria-selected="false" aria-controls="scan-panel" title="Scan and convert LaTeX inside the current Word selection">
+               Selection
+            </button>
+            <button type="button" id="tab-document" class="tab-btn" data-tab="document" role="tab" aria-selected="false" aria-controls="scan-panel" title="Scan and convert LaTeX across the whole document">
+               Document
+            </button>
+            <button type="button" id="tab-equations" class="tab-btn" data-tab="equations" role="tab" aria-selected="false" aria-controls="equations-panel" title="Scan existing Word equations, number them, and insert a Table of Equations">
+               Equations
+            </button>
+         </nav>
+      </div>
+
+      <main class="main-content">
+         <!-- Paste tab input -->
+         <section id="paste-panel" class="panel" role="tabpanel" aria-labelledby="tab-paste">
+            <textarea
+               id="paste-input"
+               class="latex-input paste-input"
+               rows="7"
+               aria-label="Paste text with LaTeX"
+               title="Paste mixed text with LaTeX or a single formula (Ctrl+Enter to insert at cursor)"
+               placeholder="Paste text with LaTeX (e.g. from ChatGPT/Claude) or a single formula like $$E = mc^2$$…"
+            ></textarea>
+            <div class="paste-meta">
+               <span id="paste-hint" class="muted-text">Auto-detects LaTeX · Ctrl+Enter to insert</span>
+               <button type="button" id="paste-clear-btn" class="link-btn" title="Clear pasted text and preview">Clear</button>
+            </div>
+         </section>
+
+         <!-- Selection / Document scan button -->
+         <section id="scan-panel" class="panel hidden" role="tabpanel" aria-labelledby="tab-selection">
+            <button type="button" id="scan-btn" class="btn btn-primary btn-full" title="Scan Word for raw LaTeX equations without modifying the document yet">
+               Scan Selection for LaTeX
+            </button>
+         </section>
+
+         <!-- Existing Native Equations panel -->
+         <section id="equations-panel" class="panel hidden" role="tabpanel" aria-labelledby="tab-equations">
+            <div class="btn-row">
+               <button type="button" id="scan-eq-btn" class="btn btn-primary" title="Find all existing native display equations in the document">
+                  Scan Equations
+               </button>
+               <button type="button" id="insert-toe-btn" class="btn btn-secondary" title="Preview and insert a clickable Table of Equations at cursor" disabled>
+                  Table of Equations
+               </button>
+            </div>
+            <div id="toe-preview-panel" class="toe-card hidden" aria-label="Table of Equations preview">
+               <div class="toe-header">
+                  <strong>Table of Equations Preview</strong>
+                  <button type="button" id="toe-close-btn" class="link-btn small-link" title="Close preview">Close</button>
+               </div>
+               <p class="toe-hint">
+                  Place your cursor in Word where you want the Table of Equations, then click <strong>Insert Table at Cursor</strong>.
+               </p>
+               <div class="toe-table-wrap">
+                  <table class="toe-table">
+                     <thead>
+                        <tr>
+                           <th>Eq.</th>
+                           <th>Equation</th>
+                           <th class="num-col">Page</th>
+                        </tr>
+                     </thead>
+                     <tbody id="toe-preview-body"></tbody>
+                  </table>
+               </div>
+               <button type="button" id="toe-confirm-insert-btn" class="btn btn-primary btn-full" title="Insert the Table of Equations at your current cursor position in Word">
+                  Insert Table at Cursor
+               </button>
+            </div>
+         </section>
+
+         <!-- Shared Auto-Numbering controls -->
+         <div class="autonum-card">
+            <label class="checkbox-row">
+               <input type="checkbox" id="autonum-enabled" />
+               <span>Auto-number display equations</span>
+            </label>
+            <div id="autonum-options" class="autonum-options hidden">
+               <label class="checkbox-row small">
+                  <input type="checkbox" id="autonum-by-chapter" />
+                  <span>Number by chapter (Heading 1)</span>
+               </label>
+               <div class="autonum-grid">
+                  <label class="field">
+                     <span>Prefix</span>
+                     <input type="text" id="autonum-prefix" placeholder="e.g. 3." />
+                  </label>
+                  <label class="field">
+                     <span>Start #</span>
+                     <input type="number" id="autonum-start" value="1" min="0" step="1" />
+                  </label>
+               </div>
+               <label class="checkbox-row small">
+                  <input type="checkbox" id="autonum-override" />
+                  <span>Override existing tags</span>
+               </label>
+            </div>
+         </div>
+
+         <div id="status-banner" class="banner hidden" role="status" aria-live="polite"></div>
+
+         <!-- LaTeX Matches List (used by Paste, Selection, Document) -->
+         <section id="results-section" class="results hidden" aria-label="Detected LaTeX equations">
+            <div class="results-header">
+               <span id="results-count" class="results-count">0 matches</span>
+               <div class="results-actions">
+                  <button type="button" id="select-all-btn" class="link-btn" title="Select all visible equations">All</button>
+                  <span class="sep" aria-hidden="true">·</span>
+                  <button type="button" id="select-none-btn" class="link-btn" title="Deselect all visible equations">None</button>
+                  <span id="clear-results-sep" class="sep" aria-hidden="true">·</span>
+                  <button type="button" id="clear-results-btn" class="link-btn" title="Clear scanned results in this tab">Clear</button>
+               </div>
+            </div>
+            <div id="filter-bar" class="filter-bar" role="toolbar" aria-label="Filter matches">
+               <button type="button" class="filter-btn active" data-filter="all">All</button>
+               <button type="button" class="filter-btn" data-filter="errors">Errors</button>
+               <button type="button" class="filter-btn" data-filter="display">Display</button>
+               <button type="button" class="filter-btn" data-filter="inline">Inline</button>
+               <button type="button" class="filter-btn" data-filter="code">Code</button>
+               <button type="button" class="filter-btn" data-filter="notes">Notes/H&amp;F</button>
+            </div>
+            <ul id="match-list" class="match-list"></ul>
+         </section>
+
+         <!-- Existing Equations List (used by Equations tab) -->
+         <section id="eq-results-section" class="results hidden">
+            <div class="results-header">
+               <span id="eq-results-count" class="results-count">0 equations</span>
+               <div class="results-actions">
+                  <button type="button" id="eq-select-all-btn" class="link-btn">All</button>
+                  <span class="sep">·</span>
+                  <button type="button" id="eq-select-none-btn" class="link-btn">None</button>
+                  <span class="sep">·</span>
+                  <button type="button" id="eq-clear-btn" class="link-btn">Clear</button>
+               </div>
+            </div>
+            <ul id="eq-list" class="match-list"></ul>
+         </section>
+      </main>
+
+      <footer class="footer">
+         <button type="button" id="primary-action-btn" class="btn btn-convert btn-full" title="Apply conversion or insertion in Word" disabled>
+            Insert at Cursor
+         </button>
+         <div class="footer-log-bar">
+            <div class="footer-left-links">
+               <button type="button" id="toggle-log-btn" class="log-toggle-btn" aria-expanded="false" aria-controls="log-output" title="Show or hide Activity Log">
+                  Activity Log (<span id="log-count">0</span>)
+               </button>
+               <div id="log-actions" class="log-inline-actions hidden">
+                  <span class="sep" aria-hidden="true">·</span>
+                  <button type="button" id="copy-log-btn" class="link-btn small-link" title="Copy entire Activity Log to clipboard">Copy All</button>
+                  <span class="sep" aria-hidden="true">·</span>
+                  <button type="button" id="clear-log-btn" class="link-btn small-link" title="Clear Activity Log entries">Clear</button>
+               </div>
+            </div>
+            <button type="button" id="feedback-btn" class="log-toggle-btn" title="Open WordTeX Feedback form">
+               Feedback
+            </button>
+         </div>
+         <pre id="log-output" class="log-output hidden" role="log" aria-live="off">No activity yet.</pre>
+      </footer>
+   </div>
+   <script type="module" src="/src/main.ts"></script>
+</body>
+
+</html>
