@@ -1,0 +1,26 @@
+{
+   "compilerOptions": {
+      "target": "ES2022",
+      "module": "ESNext",
+      "moduleResolution": "bundler",
+      "lib": [
+         "ES2022",
+         "DOM",
+         "DOM.Iterable"
+      ],
+      "strict": true,
+      "noEmit": true,
+      "allowImportingTsExtensions": true,
+      "skipLibCheck": true,
+      "isolatedModules": true,
+      "esModuleInterop": true,
+      "types": [
+         "office-js",
+         "node"
+      ]
+   },
+   "include": [
+      "src",
+      "vite.config.ts"
+   ]
+}

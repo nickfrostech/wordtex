@@ -1,0 +1,14 @@
+node_modules
+dist
+.DS_Store
+Thumbs.db
+*.log
+
+# Local environment secrets (Apps Script URLs, etc.)
+.env
+.env.local
+.env.*.local
+
+# Local Word test documents
+*.docx
+~$*.docx
