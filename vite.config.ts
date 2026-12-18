@@ -30,6 +30,7 @@ export default defineConfig(async ({ command }) => {
 				input: {
 					main: resolve(__dirname, "index.html"),
 					feedback: resolve(__dirname, "feedback.html"),
+					privacy: resolve(__dirname, "privacy.html"),
 				},
 			},
 		},

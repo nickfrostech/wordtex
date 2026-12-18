@@ -14,12 +14,17 @@
 ## Install in Microsoft Word
 
 ### Option 1: Microsoft AppSource *(Recommended)*
-> **Live Store Link:** *(Coming soon — AppSource listing URL will be added here once published)*
+> **Live Store Link:** *(AppSource review pending — live web app hosted at [wordtex.bensonnicholas206.workers.dev](https://wordtex.bensonnicholas206.workers.dev/))*
 
 1. Open **Microsoft Word** (Windows, macOS, or Word on the Web).
 2. Go to **Home → Add-ins** (or **Insert → Get Add-ins**).
 3. Search for **WordTeX** and click **Add**.
 4. Click the **WordTeX** button on the **Home** tab to open the task pane.
+
+### Option 2: Direct Production Manifest *(Available Now)*
+Download [`manifest.prod.xml`](./manifest.prod.xml) (points to the live hosted add-in, no local dev server required) and sideload it in Word Desktop or Word on the Web.
+
+> **Privacy Policy:** [wordtex.bensonnicholas206.workers.dev/privacy.html](https://wordtex.bensonnicholas206.workers.dev/privacy.html)
 
 ---
 
