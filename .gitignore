@@ -12,3 +12,6 @@ Thumbs.db
 # Local Word test documents
 *.docx
 ~$*.docx
+
+# Private technical handoff / spec notes
+SPEC.md
