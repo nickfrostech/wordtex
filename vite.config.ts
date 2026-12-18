@@ -4,15 +4,17 @@ import { resolve } from "node:path";
 import { defineConfig } from "vite";
 import { getHttpsServerOptions } from "office-addin-dev-certs";
 
-export default defineConfig(async () => {
+export default defineConfig(async ({ command }) => {
 	let https: { key: Buffer; cert: Buffer; ca: Buffer } | undefined;
 
-	try {
-		https = await getHttpsServerOptions();
-	} catch {
-		console.warn(
-			"[WordTeX] Dev HTTPS certs not found yet. Run `pnpm certs` before sideloading in Word.",
-		);
+	if (command === "serve") {
+		try {
+			https = await getHttpsServerOptions();
+		} catch {
+			console.warn(
+				"[WordTeX] Dev HTTPS certs not found yet. Run `pnpm certs` before sideloading in Word.",
+			);
+		}
 	}
 
 	return {
