@@ -21,8 +21,27 @@
 3. Search for **WordTeX** and click **Add**.
 4. Click the **WordTeX** button on the **Home** tab to open the task pane.
 
-### Option 2: Direct Production Manifest *(Available Now)*
-Download [`manifest.prod.xml`](./manifest.prod.xml) (points to the live hosted add-in, no local dev server required) and sideload it in Word Desktop or Word on the Web.
+### Option 2: Install Now Using `manifest.prod.xml` *(No Dev Server Needed)*
+Download [`manifest.prod.xml`](https://raw.githubusercontent.com/nickfrostech/wordtex/main/manifest.prod.xml) (right-click → **Save Link As…** → save as `manifest.prod.xml`), then load it into Word:
+
+- **Word on the Web:**
+  1. Open a document at [word.office.com](https://word.office.com).
+  2. Go to **Home → Add-ins → More Add-ins → MY ADD-INS → Upload My Add-in**.
+  3. Select `manifest.prod.xml` and click **Upload**.
+  4. Click **WordTeX** on the **Home** tab.
+
+- **Word Desktop (Windows):**
+  1. Put `manifest.prod.xml` in a folder (e.g. `C:\WordTeX`).
+  2. Right-click that folder → **Properties → Sharing → Share… → Share → Done**, and copy the **Network Path** (e.g. `\\YOUR-PC\WordTeX`).
+  3. Open Word → **File → Options → Trust Center → Trust Center Settings… → Trusted Add-in Catalogs**.
+  4. Paste the network path into **Catalog Url**, click **Add catalog**, check **Show in Menu**, and click **OK**.
+  5. Close and reopen Word → **Insert → My Add-ins → SHARED FOLDER → WordTeX → Add**.
+  6. Click **WordTeX** on the **Home** tab.
+
+- **Word Desktop (macOS):**
+  1. Copy `manifest.prod.xml` into:
+     `~/Library/Containers/com.microsoft.Word/Data/Documents/wef/` *(create the `wef` folder if it doesn't exist)*.
+  2. Restart Word → **Insert → My Add-ins → WordTeX**.
 
 > **Privacy Policy:** [wordtex.bensonnicholas206.workers.dev/privacy.html](https://wordtex.bensonnicholas206.workers.dev/privacy.html)
 
