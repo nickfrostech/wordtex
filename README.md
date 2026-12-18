@@ -1,6 +1,25 @@
-# WordTeX — LaTeX Equation Suite for Microsoft Word
+<p align="center">
+  <img src="./public/assets/icon-80.png" alt="WordTeX Logo" width="72" height="72" />
+</p>
 
-> Paste mixed text with LaTeX, scan and batch-convert raw LaTeX into **native, editable Microsoft Word equations (OMML)**, auto-number equations by chapter, and generate a clickable **Table of Equations** with live page numbers.
+<h1 align="center">WordTeX</h1>
+
+<p align="center">
+  <strong>LaTeX Equation Suite for Microsoft Word</strong><br />
+  Paste mixed text with LaTeX, batch-convert raw LaTeX into native editable Word equations (OMML), auto-number by chapter, and build a clickable Table of Equations with live page numbers.
+</p>
+
+---
+
+## Install in Microsoft Word
+
+### Option 1: Microsoft AppSource *(Recommended)*
+> **Live Store Link:** *(Coming soon — AppSource listing URL will be added here once published)*
+
+1. Open **Microsoft Word** (Windows, macOS, or Word on the Web).
+2. Go to **Home → Add-ins** (or **Insert → Get Add-ins**).
+3. Search for **WordTeX** and click **Add**.
+4. Click the **WordTeX** button on the **Home** tab to open the task pane.
 
 ---
 
@@ -35,7 +54,7 @@ pnpm test    # runs unit & regression tests
 pnpm build   # typechecks and builds dist/
 ```
 
-### Sideloading in Microsoft Word
+### Sideloading for Development
 - **Word Desktop (Windows):** Share the project folder, add its network path under **File → Options → Trust Center → Trust Center Settings → Trusted Add-in Catalogs** (check **Show in Menu**), restart Word, then go to **Insert → My Add-ins → SHARED FOLDER → WordTeX**.
 - **Word on the Web:** Open a document → **Insert → Add-ins → My Add-ins → Upload My Add-in** → select `manifest.xml`.
 
